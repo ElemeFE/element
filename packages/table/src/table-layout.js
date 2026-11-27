@@ -109,7 +109,14 @@ class TableLayout {
     if (this.height !== null) {
       this.bodyHeight = tableHeight - headerHeight - footerHeight + (footerWrapper ? 1 : 0);
     }
-    this.fixedBodyHeight = this.scrollX ? (this.bodyHeight - this.gutterWidth) : this.bodyHeight;
+    // Use the real client height of the body wrapper, which already excludes
+    // the horizontal scrollbar. Fall back to the old calculation when the
+    // wrapper is not rendered (e.g. hidden table).
+    const bodyWrapper = this.table.bodyWrapper;
+    const bodyClientHeight = bodyWrapper ? bodyWrapper.clientHeight : 0;
+    this.fixedBodyHeight = bodyClientHeight > 0
+      ? bodyClientHeight
+      : (this.scrollX ? (this.bodyHeight - this.gutterWidth) : this.bodyHeight);
 
     const noData = !(this.store.states.data && this.store.states.data.length);
     this.viewportHeight = this.scrollX ? tableHeight - (noData ? 0 : this.gutterWidth) : tableHeight;
