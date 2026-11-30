@@ -489,6 +489,13 @@
           this.layout.updateElsHeight();
         }
         this.layout.updateColumnsWidth();
+        // updateColumnsWidth() may change scrollX, which causes the horizontal
+        // scrollbar to appear or disappear. Measure again after the DOM has
+        // been updated so that fixedBodyHeight uses the up-to-date scrollX and
+        // the real scrollbar size.
+        if (this.shouldUpdateHeight) {
+          this.$nextTick(() => this.layout.updateElsHeight());
+        }
       },
 
       sort(prop, order) {
