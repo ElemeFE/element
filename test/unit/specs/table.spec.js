@@ -81,6 +81,17 @@ describe('Table', () => {
       }, opts));
     };
 
+    it('emits the native scroll event from the table body', () => {
+      const vm = createTable('height="134"');
+      const body = vm.$el.querySelector('.el-table__body-wrapper');
+      const events = [];
+      vm.$children[0].$on('scroll', event => events.push(event));
+      triggerEvent(body, 'scroll', false, false);
+      expect(events.length).to.equal(1);
+      expect(events[0].target).to.equal(body);
+      destroyVM(vm);
+    });
+
     it('height', done => {
       const vm = createTable('height="134"');
       setTimeout(_ => {

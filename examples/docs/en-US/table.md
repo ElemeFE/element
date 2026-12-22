@@ -313,6 +313,43 @@ When there are too many rows, you can use a fixed header.
 ```
 :::
 
+### Loading rows on scroll
+
+For large datasets, render the first batch and append more rows as the user approaches the bottom. Set a fixed height and start with enough rows to fill it. This example keeps previously loaded rows in the table.
+
+:::demo The `scroll` event comes from the table body. The example loads at most one batch per render and stops when all 1,000 rows are visible.
+```html
+<template>
+  <el-table :data="rows.slice(0, limit)" height="250" @scroll="loadMore">
+    <el-table-column prop="id" label="ID"></el-table-column>
+    <el-table-column prop="name" label="Name"></el-table-column>
+  </el-table>
+</template>
+
+<script>
+  export default {
+    data() {
+      const rows = [];
+      for (let i = 1; i <= 1000; i++) {
+        rows.push({ id: i, name: 'Row ' + i });
+      }
+      return { rows, limit: 50, loading: false };
+    },
+    methods: {
+      loadMore(event) {
+        const body = event.target;
+        if (this.loading || this.limit >= this.rows.length) return;
+        if (body.scrollHeight - body.scrollTop - body.clientHeight > 80) return;
+        this.loading = true;
+        this.limit = Math.min(this.limit + 50, this.rows.length);
+        this.$nextTick(() => { this.loading = false; });
+      }
+    }
+  };
+</script>
+```
+:::
+
 ### Table with fixed column
 
 When there are too many columns, you can fix some of them.
@@ -1861,6 +1898,7 @@ You can customize row index in `type=index` columns.
 | sort-change | triggers when Table's sorting changes | { column, prop, order } |
 | filter-change | column's key. If you need to use the filter-change event, this attribute is mandatory to identify which column is being filtered | filters |
 | current-change | triggers when current row changes | currentRow, oldCurrentRow |
+| scroll | fires when the table body scrolls | event |
 | header-dragend | triggers after changing a column's width by dragging the column header's border | newWidth, oldWidth, column, event |
 | expand-change | triggers when user expands or collapses a row (for expandable table, second param is expandedRows; for tree Table, second param is expanded) | row, (expandedRows \| expanded) |
 
