@@ -1866,6 +1866,7 @@ Puede personalizar el índice de la fila con la propiedad `type=index` de las co
 | sort-change        | se dispara cuando el ordenamiento de la tabla cambia | { column, prop, order }           |
 | filter-change      | clave de la columna. Si necesitas utilizar el evento filter-change, este atributo es obligatorio para identificar cuál columna está siendo filtrada | filters                           |
 | current-change     | se dispara cuando la fila actual cambia  | currentRow, oldCurrentRow         |
+| scroll | Se dispara al desplazar el cuerpo de la tabla. | event |
 | header-dragend     | se dispara después de modificar el ancho de una columna arrastrando el borde de la cabecera. | newWidth, oldWidth, column, event |
 | expand-change      | se activa cuando el usuario expande o colapsa una fila (para la tabla expansible, el segundo parámetro es expandedRows; para la tabla de árbol, el segundo parámetro es expanded) | row, (expandedRows \| expanded) |
 

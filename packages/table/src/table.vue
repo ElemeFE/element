@@ -445,6 +445,7 @@
         } else {
           raf(this.syncPostion);
         }
+        this.$emit('scroll', evt);
       },
 
       bindEvents() {

@@ -1869,6 +1869,7 @@ Vous pouvez personnaliser les indices des colonnes de type `index`.
 | sort-change | Se déclenche quand l'ordre de tri change. | { column, prop, order } |
 | filter-change | column's key. If you need to use the filter-change event, this attribute is mandatory to identify which column is being filtered. | filters |
 | current-change | Se déclenche quand la ligne sélectionnée change. | currentRow, oldCurrentRow |
+| scroll | Se déclenche lors du défilement du corps du tableau. | event |
 | header-dragend | Se déclenche après un changement de taille de colonne en déplaçant la ligne verticale du header. | newWidth, oldWidth, column, event |
 | expand-change  | triggers when user expands or collapses a row (for expandable table, second param is expandedRows; for tree Table, second param is expanded) | row, (expandedRows \| expanded) |
 
