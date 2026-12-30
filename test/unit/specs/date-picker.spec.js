@@ -2674,6 +2674,26 @@ describe('DatePicker', () => {
     testWeek(i);
   }
 
+  ['date', 'week'].forEach(type => {
+    it(`selects the displayed ${type} when the month starts before firstDayOfWeek`, async() => {
+      vm = createVue({
+        template: '<el-date-picker ref="picker" v-model="value" :type="type" :picker-options="{ firstDayOfWeek: 2 }" />',
+        data() {
+          return { type, value: new Date(2025, 11, 2) };
+        }
+      }, true);
+      vm.$el.querySelector('input').focus();
+      await wait(DELAY);
+
+      // December 2025 starts on Monday. The first row starts on Tuesday, November 25.
+      const cell = vm.$refs.picker.picker.$el.querySelectorAll('td.available')[9];
+      expect(cell.textContent.trim()).to.equal('10');
+      cell.click();
+      await wait(DELAY);
+      expect(vm.value.getTime()).to.equal(new Date(2025, 11, 10).getTime());
+    });
+  });
+
   it('picker-options:shortcuts', done => {
     let test;
     vm = createTest(DatePicker, {
