@@ -104,10 +104,14 @@
     },
 
     computed: {
+      firstDayOfMonth() {
+        return getFirstDayOfMonth(this.date) || 7;
+      },
+
       offsetDay() {
         const week = this.firstDayOfWeek;
-        // 周日为界限，左右偏移的天数，3217654 例如周一就是 -1，目的是调整前两行日期的位置
-        return week > 3 ? 7 - week : -week;
+        // If shifting the grid forward would skip the first of the month, start a week earlier.
+        return week > 3 || week > this.firstDayOfMonth ? 7 - week : -week;
       },
 
       WEEKS() {
@@ -130,13 +134,11 @@
       rows() {
         // TODO: refactory rows / getCellClasses
         const date = new Date(this.year, this.month, 1);
-        let day = getFirstDayOfMonth(date); // day of first day
         const dateCountOfMonth = getDayCountOfMonth(date.getFullYear(), date.getMonth());
         const dateCountOfLastMonth = getDayCountOfMonth(date.getFullYear(), (date.getMonth() === 0 ? 11 : date.getMonth() - 1));
 
-        day = (day === 0 ? 7 : day);
-
         const offset = this.offsetDay;
+        const numberOfDaysFromPreviousMonth = this.firstDayOfMonth + offset;
         const rows = this.tableRows;
         let count = 1;
 
@@ -175,8 +177,6 @@
             }
 
             if (i >= 0 && i <= 1) {
-              const numberOfDaysFromPreviousMonth = day + offset < 0 ? 7 + day + offset : day + offset;
-
               if (j + i * 7 >= numberOfDaysFromPreviousMonth) {
                 cell.text = count++;
               } else {
